@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvage Empire 核心玩法一页</title>
+<style>
+  :root{
+    --ink:#1f2328; --sub:#5b636d; --line:#d8dde3; --bg:#f6f7f9; --card:#fff;
+    --accent:#c2541b; --accent-soft:#fbeee6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:28px 24px 60px}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-size:24px;margin:0}
+  .ver{font-size:13px;color:#fff;background:var(--accent);padding:2px 10px;border-radius:12px}
+  .lead{color:var(--sub);margin:6px 0 22px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:18px}
+  h2{font-size:17px;margin:0 0 4px}
+  .key{margin:0 0 14px;color:var(--sub)}
+  .key b{color:var(--ink)}
+  /* 核心循环图 */
+  svg text{font-family:inherit}
+  /* 泳道 */
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left}
+  th{background:#eef1f4;font-weight:600;white-space:nowrap}
+  td.lane{font-weight:600;white-space:nowrap;background:#fafbfc}
+  td.gap{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#f1f2f4 6px,#f1f2f4 12px);color:var(--sub);text-align:center}
+  td.hi{background:var(--accent-soft)}
+  .tag{display:inline-block;font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:3px}
+  /* 规则卡 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .rule{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .rule h3{font-size:14.5px;margin:0 0 6px}
+  .rule ul{margin:0;padding-left:18px}
+  .rule li{margin:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--sub);font-size:13.5px}
+  details ul{font-size:13.5px;color:var(--sub);padding-left:18px}
+  footer{font-size:12.5px;color:var(--sub);margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Salvage Empire 核心玩法一页</h1>
+  <span class="ver">版本 2026-12-17 17:50</span>
+</header>
+<p class="lead">一页看清这款游戏玩家每天在做什么、五类核心玩法各在开服第几天出现。</p>
+
+<section>
+  <h2>一、核心循环</h2>
+  <p class="key"><b>拆车生产 → 交订单换现金 → 升庄园开新产能</b>是主循环,其中"拆车 → 加工 → 交订单"这条贸易链是本作独有;推关养英雄、帮会对抗是两条外环。</p>
+  <svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="核心循环图">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a929b"/></marker>
+      <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2541b"/></marker>
+    </defs>
+    <!-- 主循环 -->
+    <g font-size="14">
+      <rect x="20" y="40" width="190" height="64" rx="10" fill="#fbeee6" stroke="#c2541b"/>
+      <text x="115" y="66" text-anchor="middle" font-weight="600">① 拆车生产</text>
+      <text x="115" y="88" text-anchor="middle" fill="#5b636d" font-size="12.5">废零件 → 工坊加工成品</text>
+
+      <rect x="290" y="40" width="190" height="64" rx="10" fill="#fbeee6" stroke="#c2541b"/>
+      <text x="385" y="66" text-anchor="middle" font-weight="600">② 车队订单</text>
+      <text x="385" y="88" text-anchor="middle" fill="#5b636d" font-size="12.5">成品装车交单</text>
+
+      <rect x="560" y="40" width="190" height="64" rx="10" fill="#fbeee6" stroke="#c2541b"/>
+      <text x="655" y="66" text-anchor="middle" font-weight="600">③ 升设施、升庄园</text>
+      <text x="655" y="88" text-anchor="middle" fill="#5b636d" font-size="12.5">设施升满后建筑才能升</text>
+
+      <rect x="290" y="170" width="190" height="64" rx="10" fill="#fbeee6" stroke="#c2541b"/>
+      <text x="385" y="196" text-anchor="middle" font-weight="600">④ 员工上岗</text>
+      <text x="385" y="218" text-anchor="middle" fill="#5b636d" font-size="12.5">新岗位自动产出成品</text>
+
+      <rect x="560" y="170" width="190" height="64" rx="10" fill="#fff" stroke="#8a929b"/>
+      <text x="655" y="196" text-anchor="middle" font-weight="600">⑤ 上位之路</text>
+      <text x="655" y="218" text-anchor="middle" fill="#5b636d" font-size="12.5">声望升阶 → 金条、加速</text>
+    </g>
+    <g fill="none" stroke-width="1.8">
+      <path d="M210 72 H286" stroke="#c2541b" marker-end="url(#b)"/>
+      <path d="M480 72 H556" stroke="#c2541b" marker-end="url(#b)"/>
+      <path d="M655 104 V140 H385 V166" stroke="#c2541b" marker-end="url(#b)"/>
+      <path d="M290 202 H115 V108" stroke="#c2541b" marker-end="url(#b)"/>
+      <path d="M465 104 L590 166" stroke="#8a929b" stroke-dasharray="5 4" marker-end="url(#a)"/>
+      <path d="M690 170 V108" stroke="#8a929b" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    </g>
+    <g font-size="12" fill="#5b636d">
+      <text x="248" y="64" text-anchor="middle">成品</text>
+      <text x="518" y="64" text-anchor="middle">现金</text>
+      <text x="625" y="132" text-anchor="middle">开新建筑、新岗位</text>
+      <text x="200" y="196" text-anchor="middle">自动产出成品</text>
+      <text x="520" y="166" text-anchor="middle">声望</text>
+      <text x="725" y="142">缩短升级等待</text>
+    </g>
+    <!-- 外环 -->
+    <g font-size="14">
+      <rect x="810" y="40" width="170" height="64" rx="10" fill="#fff" stroke="#8a929b"/>
+      <text x="895" y="66" text-anchor="middle" font-weight="600">外环 A:推关 ⇄ 英雄</text>
+      <text x="895" y="88" text-anchor="middle" fill="#5b636d" font-size="12.5">经验养英雄,战力再推关</text>
+      <rect x="810" y="170" width="170" height="64" rx="10" fill="#fff" stroke="#8a929b"/>
+      <text x="895" y="196" text-anchor="middle" font-weight="600">外环 B:帮会</text>
+      <text x="895" y="218" text-anchor="middle" fill="#5b636d" font-size="12.5">押运、打野、王城对抗</text>
+    </g>
+    <g fill="none" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="5 4">
+      <path d="M810 72 H754" marker-end="url(#a)"/>
+      <path d="M895 104 V166" marker-end="url(#a)"/>
+    </g>
+    <g font-size="12" fill="#5b636d">
+      <text x="782" y="64" text-anchor="middle">金条</text>
+      <text x="902" y="140">英雄战力</text>
+    </g>
+    <g font-size="12.5" fill="#5b636d">
+      <rect x="20" y="272" width="14" height="10" fill="#fbeee6" stroke="#c2541b"/><text x="40" y="282">主循环(第一天全部开放)</text>
+      <rect x="230" y="272" width="14" height="10" fill="#fff" stroke="#8a929b"/><text x="250" y="282">辅助环、外环</text>
+      <line x1="370" y1="277" x2="400" y2="277" stroke="#c2541b" stroke-width="1.8"/><text x="406" y="282">主循环的流向</text>
+      <line x1="510" y1="277" x2="540" y2="277" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="5 4"/><text x="546" y="282">资源喂给主循环</text>
+    </g>
+  </svg>
+</section>
+
+<section>
+  <h2>二、五类核心玩法按开服天数出现的顺序</h2>
+  <p class="key"><b>前 4 周几乎每 1~3 天开一项新内容;第 35~52 天五类都没有新内容;第 53 天起转入帮会对抗。</b></p>
+  <table>
+    <tr><th>玩法类</th><th>第 1 天</th><th>第 2~7 天</th><th>第 8~14 天</th><th>第 15~34 天</th><th>第 35~52 天</th><th>第 53 天起</th></tr>
+    <tr><td class="lane">个人成长</td>
+      <td class="hi">庄园与建筑、生产、订单、员工、上位之路、章节任务</td>
+      <td>—</td>
+      <td>建造排行榜(9)、成长排行榜(11)、英雄商店(12)</td>
+      <td>速度排行榜(19)、美女养成(20~24)、研究排行榜(21)、地产排行榜(32~34,部分服)</td>
+      <td class="gap" rowspan="5">无新内容</td>
+      <td>—</td></tr>
+    <tr><td class="lane">日常战斗</td>
+      <td class="hi">探索推关、英雄养成</td>
+      <td>打怪(3)、将军试炼(4)</td>
+      <td>推关排行榜(14)</td>
+      <td>打怪循环(15)、战斗排行榜(19)</td>
+      <td>—</td></tr>
+    <tr><td class="lane">帮会协作</td>
+      <td>帮会训练(1~5 天每天一档)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>增援排行榜(32~34,部分服)</td>
+      <td>—</td></tr>
+    <tr><td class="lane">帮会对抗</td>
+      <td>—</td><td>—</td><td>—</td><td>—</td>
+      <td class="hi">本服王城战(53 天首开,之后每两周周六);跨服王城(开届日服龄满 68 天进入,每 28 天一届)</td></tr>
+    <tr><td class="lane">限时活动与付费</td>
+      <td>首充、七日签到、月卡、投资、每日特惠</td>
+      <td>枪与玫瑰(3)、7 日通行证与恶名五阶段(4~8)、幸运转盘(5)、钓鱼(7)</td>
+      <td>30 日通行证、黎明市场、14 天循环通行证(8)、大富翁、登录通行证(9)、自选礼包(11)、恶名六日(13~18)</td>
+      <td>恶名七日(23~29)、雪原大冒险(开服超过 22 天)、抽奖通行证与老虎机(28,部分服)</td>
+      <td>节日活动按日历统一开</td></tr>
+  </table>
+  <p style="font-size:12.5px;color:var(--sub);margin:8px 0 0">开服第几天:该服开服当天算第 1 天,括号内数字即此天数;橙色格为各类玩法的核心入口。</p>
+  <details><summary>不按开服天数开放的玩法</summary>
+    <ul>
+      <li>庄园 12 级:个人货车、帮会专列。庄园 18 级:玫瑰别馆。这两个等级对应开服第几天尚未测得。</li>
+      <li>战区(按开服时间约两周划为一组的 6~15 个服)第 48 天起每两周周六:荒野奇遇。</li>
+      <li>开法:开服前 11 天的新手活动按单服天数开;动员、大亨等排行按战区天数开;节日活动按日历开给一段连续服号。</li>
+      <li>每两周周末:围猎巨枭。战力前 20 的帮会:帮会对决。</li>
+      <li>进入跨服阶段后每周:周五黑帮来袭、周六跨服战、周日兵工厂。</li>
+    </ul>
+  </details>
+</section>
+
+<section>
+  <h2>三、各类核心玩法的关键规则</h2>
+  <p class="key"><b>个人线靠"生产—订单—升级"自转;社交线从押运、打野起步,到王城战、跨服王城收口。</b></p>
+  <div class="grid">
+    <div class="rule"><h3>个人成长</h3><ul>
+      <li>庄园等级即角色等级,是主轴;建筑须先把内部设施升满才能升级。</li>
+      <li>拆车场出废零件,零件工坊加工成精工件;庄园 6 级开轮毂、轮胎线,8 级开发动机线。</li>
+      <li>订单:成品装车交单,换现金与声望;现金用于升级。</li>
+      <li>上位之路:用声望逐阶升级,每阶领金条和加速道具。</li>
+      <li>玫瑰别馆:每日约会得培养材料,美女给小队加属性和主动技能。</li>
+    </ul></div>
+    <div class="rule"><h3>日常战斗</h3><ul>
+      <li>探索推关:过关得英雄经验、金条和成品;英雄靠经验升级、碎片升星,战力决定能推多远。</li>
+      <li>大地图打怪、将军试炼在第一周陆续开放;荒狼出没:个人打野发现车队,召集帮友击败。</li>
+    </ul></div>
+    <div class="rule"><h3>帮会协作</h3><ul>
+      <li>个人货车每天押运 4 辆,可被掠夺、可复仇;帮会专列由成员随车出行,与其他帮会争夺货物。</li>
+      <li>围猎巨枭:全服共享血量,按伤害进度和个人排名发奖。</li>
+      <li>其余协作:宝藏共采、庄园升级红包、帮会总动员。</li>
+    </ul></div>
+    <div class="rule"><h3>帮会对抗</h3><ul>
+      <li>本服王城战:同服帮会争夺中心城。</li>
+      <li>跨服王城:同届的服按战区分池、按服务器战力配对。</li>
+      <li>跨服阶段同战区可互相劫车;帮会对决为六轮任务积分对抗。</li>
+      <li>本作没有名为"赛季"的系统,转服、合服尚未上线。</li>
+    </ul></div>
+    <div class="rule"><h3>限时活动与付费</h3><ul>
+            <li>节日活动统一形态:活动货币拆礼物抽奖,配通行证、礼包、累充、排行、签到。</li>
+    </ul></div>
+  </div>
+</section>
+
+<details><summary>说明:依据与把握</summary>
+  <ul>
+    <li>开放天数由各服实际开放记录反推,是实际发生的规律,不是官方配置;全部为初步结论,未人工逐项核对。</li>
+    <li>规则来自版本说明、研发规则文档与开服首日实玩;"枪与玫瑰""恶名"等活动的具体玩法尚未查到,暂归入限时活动。</li>
+    <li>庄园 12 级、18 级对应开服第几天未测得;跨服王城之后的阶段尚无记录(最老的服开服约 130 天)。</li>
+  </ul>
+</details>
+
+<footer>更新记录:2026-12-17 首版。</footer>
+</main>
+</body>
+</html>
